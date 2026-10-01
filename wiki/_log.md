@@ -3,7 +3,7 @@
 Append-only, newest first. One self-contained line per entry.
 
 ## 2026-10-01
-* Released v1.2.0 with the Claude prepaid-credits balance (manifest 1.1.0 → 1.2.0, `RELEASE_NOTES.md` section added).
+* Released v1.2.0 (commit 25d9d6d, `git push origin main:release`): tests 49/49, GitHub Release `v1.2.0` whose body is the `## v1.2.0` section only (checked with `gh release view`), `uploadState: SUCCESS` → store `status: OK` — pending review. Contains the Claude prepaid-credits balance below. Note for next time: grepping the run log for `warning` also matches the workflow's own `echo "::warning::…"` source lines, so it is not evidence that a warning fired — read the run's annotations instead.
 * Added the Claude prepaid-credits balance: a fourth Claude card ("Credits", €) and a dotted `Claude · credits` chart series, shown only while the latest sample carries credits — i.e. while a Claude limit is at 100% and credits are being spent. Endpoint `/api/organizations/{org}/prepaid/credits` captured live 2026-10-01 (not in `/usage`; `extra_usage` has no balance) and documented in [[claude-ai-usage-api]]; new pure helpers `parseClaudeCredits`, `isClaudeLimitReached` (`lib/usage.js`). A Codex review (`codex review --uncommitted`) and a Claude code review of the same diff caught: the credits gate ignoring the parser's response aliases (the gate now judges the parsed reading, and the background-tab fallback always fetches credits and lets `parseClaudeUsage` drop them unless a limit is exhausted), `percent()` inflating a <1% credit spend 100×, the four-column card overriding the mobile single-column layout, and `parseClaudeCredits` edge cases (null balance, currency source). Tests: 46 → 49.
 
 ## 2026-09-05
