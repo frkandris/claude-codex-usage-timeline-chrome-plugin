@@ -16,7 +16,8 @@ December", Plus, Pro and Business usage is shared across ChatGPT and Codex, with
 Checked live the same day on a Business account (`plan_type: "team"`): `/backend-api/wham/usage` and
 ChatGPT's own Settings → Usage page show the same numbers (20% / 10% used vs. 80% / 90% left). That
 page still describes the allowance as shared by Codex, Work, Workspace Agents and ChatGPT for Excel,
-and says Chat-mode conversations do **not** count. So the announced merge was not live there yet.
+and says Chat-mode conversations do **not** count. So the announced merge was not live there yet. Only this Business account was checked: Free, Plus
+and Pro were not, neither the numbers nor the `chatgpt.com/settings/usage` page.
 
 ## Options considered
 
@@ -40,6 +41,14 @@ no user benefit.
 
 - UI and store copy must not claim that chatting consumes the limit until that is seen live.
 - In code and in older wiki pages, "Codex" means the provider the UI labels "ChatGPT".
+- Left on purpose: the CSV export columns stay `codex_5h_percent` / `codex_weekly_percent` (people's
+  spreadsheets read them), and the sign-in pill and the background-tab fallback still open
+  `chatgpt.com/codex`, which signs in fine and redirects to the home page. Code-only names
+  (`parseCodexUsage`, `collectCodexDirect`) can move to "ChatGPT" whenever those files are next edited.
+- The short description says "Claude and ChatGPT (incl. Codex)", not "Claude, ChatGPT and Codex":
+  three names read as three separate limits, and Chat does not count on the plan checked.
+- Guarded by `npm test` (heading names and links, the parser's error text) and by the browser test
+  `npm run test:e2e` ([[development-and-testing]]).
 - The store screenshots still show "Codex" until they are re-shot (`store/README.md`).
 
 ## Related

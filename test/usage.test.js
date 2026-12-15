@@ -50,6 +50,10 @@ test("parses Codex rate-limit windows", () => {
   assert.equal(result.session.used, 18); assert.equal(result.weekly.used, 64);
 });
 
+test("names ChatGPT when its usage response is unrecognisable", () => {
+  assert.throws(() => parseCodexUsage({ rate_limit: {} }), /The ChatGPT usage format is not recognized/);
+});
+
 test("keeps a missing Codex weekly limit empty", () => {
   const result = parseCodexUsage({ rate_limit: { primary_window: { used_percent: 18 } } });
   assert.equal(result.session.used, 18); assert.equal(result.weekly.used, null);

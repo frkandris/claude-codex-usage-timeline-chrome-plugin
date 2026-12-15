@@ -11,6 +11,8 @@ const state = {
   providers: { claude: true, codex: true },
   showProjection: true
 };
+// Display names: the stored provider keys predate the "ChatGPT" label (wiki: 2026-12-13 decision).
+const providerNames = { claude: "Claude", codex: "ChatGPT" };
 const colors = { claude: "#bd654b", codex: "#3f7766", projection: "#7b8ea1", bridge: "#b7b3ab", now: "#9d988f", grid: "#dedbd4", text: "#77736c", surface: "#fbfaf7" };
 const series = [
   { provider: "claude", metric: "session", label: "Claude 5h", dash: [] },
@@ -123,7 +125,7 @@ function renderProvider(provider) {
   status.tabIndex = authError ? 0 : -1;
   if (!authError) status.removeAttribute("href");
   else status.href = provider === "claude" ? "https://claude.ai/new" : "https://chatgpt.com/codex";
-  status.setAttribute("aria-label", authError ? `Open ${provider} to sign in` : status.textContent);
+  status.setAttribute("aria-label", authError ? `Open ${providerNames[provider]} to sign in` : status.textContent);
 }
 
 function filteredHistory(now = Date.now()) {

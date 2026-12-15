@@ -2,8 +2,11 @@
 
 Append-only, newest first. One self-contained line per entry.
 
+## 2026-12-15
+* Review pass on e48a2f6: `codex review --commit e48a2f6` found nothing; a Google eng-practices + Fowler read found the sign-in pill's aria label still said "codex" (now "ChatGPT", `providerNames` in `dashboard/dashboard.js`), a short description that read as three separate limits (now "Claude and ChatGPT (incl. Codex)"), and no test guarding labels or links. Added the first browser test (`e2e/`, Playwright, [[development-and-testing]]) plus markup/error-text unit tests (49 → 51); recorded what stays named "codex" and why in [[2026-12-13-chatgpt-label-for-codex-limits]].
+
 ## 2026-12-13
-* The OpenAI provider is labelled "ChatGPT" in the UI and the store name became `AI Usage Timeline – Claude, ChatGPT & Codex`; internal `codex` keys unchanged. New decision [[2026-12-13-chatgpt-label-for-codex-limits]]; refreshed [[chatgpt-codex-usage-api]] with a live capture, plus `glossary` and [[dashboard]] (contradicts the 2026-09-05 entry: `chatgpt.com/codex/settings/usage` no longer lands on the usage panel, so the ChatGPT heading now links to `chatgpt.com/settings/usage`). Source: this session's working-tree change.
+* The OpenAI provider is labelled "ChatGPT" in the UI and the store name became `AI Usage Timeline – Claude, ChatGPT & Codex`; internal `codex` keys unchanged. New decision [[2026-12-13-chatgpt-label-for-codex-limits]]; refreshed [[chatgpt-codex-usage-api]] with a live capture, plus `glossary` and [[dashboard]] (contradicts the 2026-09-05 entry: `chatgpt.com/codex/settings/usage` no longer lands on the usage panel, so the ChatGPT heading now links to `chatgpt.com/settings/usage`). Source: commit e48a2f6.
 
 ## 2026-10-01
 * Released v1.2.0 (commit 25d9d6d, `git push origin main:release`): tests 49/49, GitHub Release `v1.2.0` whose body is the `## v1.2.0` section only (checked with `gh release view`), `uploadState: SUCCESS` → store `status: OK` — pending review. Contains the Claude prepaid-credits balance below. Note for next time: grepping the run log for `warning` also matches the workflow's own `echo "::warning::…"` source lines, so it is not evidence that a warning fired — read the run's annotations instead.

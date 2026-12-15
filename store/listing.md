@@ -17,10 +17,10 @@ actually submitted; update it whenever the listing changes.
 AI Usage Timeline – Claude, ChatGPT & Codex
 ```
 
-## Short description (from `manifest.json`, 121 / 132 chars)
+## Short description (from `manifest.json`, 128 / 132 chars)
 
 ```
-See how much of your Claude, ChatGPT and Codex usage limits you have burned, on one local timeline with a trend forecast.
+See how much of your Claude and ChatGPT (incl. Codex) usage limits you have burned, on one local timeline with a trend forecast.
 ```
 
 ## Detailed description

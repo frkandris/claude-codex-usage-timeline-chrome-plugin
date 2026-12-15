@@ -135,3 +135,15 @@ test("the chart range dropdown offers exactly the ranges the code knows", () => 
 test("the badge dropdown offers exactly the badge targets the code knows", () => {
   assert.deepEqual(optionValues("../settings/index.html", "badgeTarget"), [...BADGE_TARGETS]);
 });
+
+// The provider headings link to each provider's own usage page. Chrome loads these by hand-edited
+// markup only; the ChatGPT one silently became a redirect to the home page once (2026-12-13).
+test("the provider headings link to the providers' usage pages under their display names", () => {
+  const markup = readFileSync(new URL("../dashboard/index.html", import.meta.url), "utf8");
+  const headings = [...markup.matchAll(/<h2><a class="provider-link" href="([^"]*)"[^>]*>([^<]*)<\/a><\/h2>/g)]
+    .map(([, href, name]) => ({ href, name }));
+  assert.deepEqual(headings, [
+    { href: "https://claude.ai/settings/usage", name: "Claude" },
+    { href: "https://chatgpt.com/settings/usage", name: "ChatGPT" }
+  ]);
+});
