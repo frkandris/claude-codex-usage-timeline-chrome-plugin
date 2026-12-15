@@ -3,6 +3,15 @@
 Newest first. One `## vX.Y.Z` section per released version — the release workflow uses the section
 matching `manifest.json`'s version as the GitHub Release body.
 
+## v1.2.1
+
+- **The OpenAI limits are now labelled ChatGPT** — OpenAI now meters Codex, Work and other agent
+  features from one shared allowance on the ChatGPT plan, so the card, the chart legend, the badge
+  options and the settings say **ChatGPT** instead of **Codex**. The numbers and your history are
+  unchanged; CSV exports keep their existing column names.
+- **The ChatGPT heading opens the right page again** — it now links to ChatGPT's Settings → Usage
+  (`chatgpt.com/settings/usage`); the old Codex usage address had started to land on the home page.
+
 ## v1.2.0
 
 - **Purchased Claude credits are shown while you are spending them** — once a Claude limit reaches

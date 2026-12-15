@@ -3,6 +3,7 @@
 Append-only, newest first. One self-contained line per entry.
 
 ## 2026-12-15
+* Released v1.2.1 (ChatGPT label, fixed usage link) via `git push origin main:release`. Store screenshots not refreshed yet — they still show "Codex". [[release-process]]
 * Review pass on e48a2f6: `codex review --commit e48a2f6` found nothing; a Google eng-practices + Fowler read found the sign-in pill's aria label still said "codex" (now "ChatGPT", `providerNames` in `dashboard/dashboard.js`), a short description that read as three separate limits (now "Claude and ChatGPT (incl. Codex)"), and no test guarding labels or links. Added the first browser test (`e2e/`, Playwright, [[development-and-testing]]) plus markup/error-text unit tests (49 → 51); recorded what stays named "codex" and why in [[2026-12-13-chatgpt-label-for-codex-limits]].
 
 ## 2026-12-13
