@@ -17,8 +17,8 @@ const series = [
   { provider: "claude", metric: "weekly", label: "Claude week", dash: [10, 7] },
   { provider: "claude", metric: "fable", label: "Claude Fable", dash: [8, 4, 2, 4], optional: true },
   { provider: "claude", metric: "credits", label: "Claude credits", dash: [2, 3], optional: true },
-  { provider: "codex", metric: "session", label: "Codex 5h", dash: [], optional: true },
-  { provider: "codex", metric: "weekly", label: "Codex week", dash: [10, 7], optional: true }
+  { provider: "codex", metric: "session", label: "ChatGPT 5h", dash: [], optional: true },
+  { provider: "codex", metric: "weekly", label: "ChatGPT week", dash: [10, 7], optional: true }
 ];
 const activeSeries = () => series.filter((item) => state.providers[item.provider] && (!item.optional || hasCurrentMetric(item.provider, item.metric)));
 

@@ -11,22 +11,22 @@ actually submitted; update it whenever the listing changes.
 
 ---
 
-## Name (from `manifest.json`, 34 chars)
+## Name (from `manifest.json`, 43 chars)
 
 ```
-AI Usage Timeline – Claude & Codex
+AI Usage Timeline – Claude, ChatGPT & Codex
 ```
 
-## Short description (from `manifest.json`, 112 / 132 chars)
+## Short description (from `manifest.json`, 121 / 132 chars)
 
 ```
-See how much of your Claude and Codex usage limits you have burned, on one local timeline with a trend forecast.
+See how much of your Claude, ChatGPT and Codex usage limits you have burned, on one local timeline with a trend forecast.
 ```
 
 ## Detailed description
 
 ```
-Claude and Codex both meter you with rolling usage limits, but neither shows you the shape of your
+Claude and ChatGPT both meter you with rolling usage limits, but neither shows you the shape of your
 own consumption. AI Usage Timeline samples both services in the background and draws them on a
 single chart, so you can see at a glance how fast you are burning through a window and roughly
 where you will land before it resets.
@@ -35,7 +35,8 @@ WHAT IT TRACKS
 
 • Claude — the 5-hour window, the weekly window, and the per-model weekly window when your plan
   exposes one.
-• Codex — the 5-hour window and the weekly window when present.
+• ChatGPT — the plan usage limits Codex draws from: the 5-hour window and the weekly window when
+  present.
 • Every measurement is timestamped and kept for up to 90 days.
 
 FEATURES
@@ -49,7 +50,7 @@ FEATURES
   anything.
 • Your interval. Measure every 5, 10, 15, 30 or 60 minutes.
 • Either service, or both. A new install keeps the service it can actually read and hides the other;
-  turn Claude or Codex off or back on whenever you like, and the chart adapts.
+  turn Claude or ChatGPT off or back on whenever you like, and the chart adapts.
 • Point-level control. Hover any sample to inspect it, click to delete a bad reading.
 • CSV export and one-click history wipe.
 
@@ -118,8 +119,8 @@ Screenshots are rendered from the real dashboard and settings code against a see
 **Single purpose**
 
 ```
-The extension has one purpose: to record how much of the user's Claude and Codex usage limits have
-been consumed and to display that history as a timeline with a trend forecast. Every permission
+The extension has one purpose: to record how much of the user's Claude and ChatGPT (including Codex)
+usage limits have been consumed and to display that history as a timeline with a trend forecast. Every permission
 below serves only that measurement-and-display loop.
 ```
 
@@ -132,7 +133,7 @@ below serves only that measurement-and-display loop.
 | `tabs` | Needed for the fallback collection path. When a background `fetch` does not carry the user's session, the extension opens one inactive tab on the provider's own site, reads the usage JSON there, and immediately closes that tab. `tabs` is required to create and remove it. |
 | `scripting` | Executes the usage request inside that temporary fallback tab via `chrome.scripting.executeScript`. It runs only on `claude.ai` and `chatgpt.com`, and only reads the usage JSON. |
 | Host: `https://claude.ai/*` | Reads the organization id and the usage-limit utilization for Claude. The extension cannot measure Claude limits without requesting Claude's own usage endpoint. |
-| Host: `https://chatgpt.com/*` | Reads the account id and the Codex usage-limit utilization. The extension cannot measure Codex limits without requesting ChatGPT's own usage endpoint. |
+| Host: `https://chatgpt.com/*` | Reads the account id and the ChatGPT plan usage-limit utilization, which covers Codex. The extension cannot measure these limits without requesting ChatGPT's own usage endpoint. |
 
 **Remote code:** No — the extension executes no remote code. All JavaScript ships inside the
 package; there is no bundler, no CDN, and no `eval` of fetched content.

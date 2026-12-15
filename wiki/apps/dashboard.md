@@ -3,7 +3,7 @@ type: App
 title: Dashboard
 description: The canvas timeline UI — overview cards, chart, hover tooltips, and click-to-delete.
 resource: dashboard/index.html
-timestamp: 2026-09-05
+timestamp: 2026-12-13
 ---
 
 # Dashboard — `dashboard/`
@@ -16,8 +16,9 @@ The primary UI, opened by clicking the toolbar icon. `dashboard/index.html` +
 ## Structure
 
 - **Overview cards** — one per provider; the card heading is a link to that provider's own usage
-  page (`claude.ai/settings/usage`, `chatgpt.com/codex/settings/usage` — both redirect to the panel
-  that shows the same numbers). Each card carries `session` / `weekly` (+ Claude `fable` optional,
+  page (`claude.ai/settings/usage`, `chatgpt.com/settings/usage` — both open the panel with the same
+  numbers; the earlier `chatgpt.com/codex/settings/usage` redirected to the ChatGPT home page on
+  2026-12-13). Each card carries `session` / `weekly` (+ Claude `fable` optional,
   + **both** Codex rows optional) as value + progress bar + reset label, and a status pill.
   `renderProvider` (`dashboard/dashboard.js:104`). The Codex 5-hour row doubles as the placeholder
   when neither Codex metric has data ([[2026-07-31-codex-weekly-window-labelled-5h]]).

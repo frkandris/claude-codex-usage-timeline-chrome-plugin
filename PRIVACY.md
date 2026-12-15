@@ -1,9 +1,9 @@
 # Privacy Policy — AI Usage Timeline
 
-**Last updated: 2026-07-27**
+**Last updated: 2026-12-13**
 
-AI Usage Timeline is a Chrome extension that samples how much of your Claude and Codex usage
-limits you have consumed and draws that history on a local timeline.
+AI Usage Timeline is a Chrome extension that samples how much of your Claude and ChatGPT
+(including Codex) usage limits you have consumed and draws that history on a local timeline.
 
 ## The short version
 
@@ -18,7 +18,7 @@ requests the same internal usage endpoints that the web apps themselves use:
 
 - `https://claude.ai` — your organization id and your usage-limit utilization
   (5-hour window, weekly window, and the per-model weekly window when present).
-- `https://chatgpt.com` — your account id and your Codex usage-limit utilization
+- `https://chatgpt.com` — your account id and your ChatGPT plan usage-limit utilization
   (5-hour window and weekly window when present).
 
 From those responses it keeps only two kinds of numbers: a **percentage** (0–100) of the limit

@@ -31,7 +31,7 @@
             </div>
           </article>
           <article class="provider codex-provider" data-provider="codex">
-            <header><span class="provider-glyph">X</span><h2><a class="provider-link" href="https://chatgpt.com/codex/settings/usage" target="_blank" rel="noreferrer">Codex</a></h2><a class="provider-status" id="codexStatus" href="https://chatgpt.com/codex" target="_blank" rel="noreferrer">No data</a></header>
+            <header><span class="provider-glyph">G</span><h2><a class="provider-link" href="https://chatgpt.com/settings/usage" target="_blank" rel="noreferrer">ChatGPT</a></h2><a class="provider-status" id="codexStatus" href="https://chatgpt.com/codex" target="_blank" rel="noreferrer">No data</a></header>
             <div class="metrics">
               <div class="metric" id="codexSessionMetric"><span>5 hours</span><strong id="codexSession">–</strong><div class="bar"><i id="codexSessionBar"></i></div><small id="codexSessionReset">–</small></div>
               <div class="metric" id="codexWeeklyMetric"><span>Week</span><strong id="codexWeekly">–</strong><div class="bar"><i id="codexWeeklyBar"></i></div><small id="codexWeeklyReset">–</small></div>
@@ -46,15 +46,15 @@
           <span data-provider="claude"><i class="legend-line claude-line weekly-line"></i>Claude · week</span>
           <span data-provider="claude" id="claudeFableLegend"><i class="legend-line claude-line fable-line"></i>Claude · Fable</span>
           <span data-provider="claude" id="claudeCreditsLegend"><i class="legend-line claude-line credits-line"></i>Claude · credits</span>
-          <span data-provider="codex" id="codexSessionLegend"><i class="legend-line codex-line"></i>Codex · 5h</span>
-          <span data-provider="codex" id="codexWeeklyLegend"><i class="legend-line codex-line weekly-line"></i>Codex · week</span>
+          <span data-provider="codex" id="codexSessionLegend"><i class="legend-line codex-line"></i>ChatGPT · 5h</span>
+          <span data-provider="codex" id="codexWeeklyLegend"><i class="legend-line codex-line weekly-line"></i>ChatGPT · week</span>
           <span id="projectionLegend"><i class="legend-line projection-line"></i>Forecast</span>
           <div class="controls">
             <label><span class="visually-hidden">Range</span><select id="rangeSelect"><option value="30m">30 min</option><option value="1h">1 hour</option><option value="2h">2 hours</option><option value="3h">3 hours</option><option value="4h">4 hours</option><option value="6h">6 hours</option><option value="12h">12 hours</option><option value="1" selected>1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option><option value="30">30 days</option><option value="all">All</option></select></label>
           </div>
         </div>
         <div class="chart-wrap">
-          <canvas id="usageChart" role="img" aria-label="Claude and Codex usage over time"></canvas>
+          <canvas id="usageChart" role="img" aria-label="Claude and ChatGPT usage over time"></canvas>
           <div id="emptyState" class="empty-state" hidden>No data</div>
           <div id="tooltip" class="tooltip" hidden></div>
         </div>
@@ -62,7 +62,7 @@
 
     </main>
     <footer class="site-footer">
-      <a href="https://chromewebstore.google.com/detail/ai-usage-timeline-%E2%80%93-claud/pakalpjlkpcabadlkmbglcafigpjkocm" target="_blank" rel="noreferrer">AI Usage Timeline &ndash; Claude &amp; Codex</a>
+      <a href="https://chromewebstore.google.com/detail/ai-usage-timeline-%E2%80%93-claud/pakalpjlkpcabadlkmbglcafigpjkocm" target="_blank" rel="noreferrer">AI Usage Timeline &ndash; Claude, ChatGPT &amp; Codex</a>
     </footer>
     <script type="module" src="dashboard.js"></script>
   </body>

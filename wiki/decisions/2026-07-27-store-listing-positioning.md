@@ -17,6 +17,9 @@ diff.
 
 **Decision:** ship as `AI Usage Timeline – Claude & Codex` (`manifest.json`).
 
+**Superseded in part 2026-12-13:** the name is now `AI Usage Timeline – Claude, ChatGPT & Codex`, see
+[[2026-12-13-chatgpt-label-for-codex-limits]]. The reasoning below still holds.
+
 **Options considered:** the neutral `AI Usage Timeline` (zero trademark surface), or the
 descriptive form that names both services.
 

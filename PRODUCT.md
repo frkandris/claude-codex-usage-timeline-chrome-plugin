@@ -6,12 +6,12 @@ product
 
 ## Users
 
-Claude and Codex users who want to see their usage limits and how those change over time at a glance
+Claude, ChatGPT and Codex users who want to see their usage limits and how those change over time at a glance
 while working, without having to check the providers' own pages.
 
 ## Product Purpose
 
-The extension collects Claude and Codex usage limits locally and shows them on one legible shared
+The extension collects Claude and ChatGPT usage limits locally and shows them on one legible shared
 timeline. Success means the current state, the trend, and the next sample are understandable at a
 glance.
 

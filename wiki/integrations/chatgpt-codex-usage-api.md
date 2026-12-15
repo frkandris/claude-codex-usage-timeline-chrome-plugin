@@ -4,7 +4,7 @@ title: chatgpt.com Codex usage API
 description: Undocumented internal endpoints the extension reads for Codex/ChatGPT usage, plus auth details.
 resource: https://chatgpt.com/backend-api/wham/usage
 tags: [codex, chatgpt, integration, undocumented-api]
-timestamp: 2026-07-31
+timestamp: 2026-12-13
 ---
 
 # chatgpt.com Codex usage API
@@ -36,6 +36,14 @@ fallback (`background.js:75`); parsed by `parseCodexUsage` (`lib/usage.js:66`).
 ```
 
 **`reset_at` is Unix seconds**, handled by `resetTime()`'s `< 1e12` → `× 1000` branch (`lib/usage.js:19`).
+
+## Observed again (2026-12-13, `plan_type: "team"`)
+
+Same shape, but both windows are present: `primary_window` with `limit_window_seconds: 18000` (5 h) and
+`secondary_window` with `604800` (week). New fields: `model_usage` (per-model availability) and
+`credits.approx_local_messages` / `approx_cloud_messages`. The numbers match ChatGPT's own
+`chatgpt.com/settings/usage` page, which shows the percentage **left**, not used. What counts toward
+the allowance and why the UI calls it "ChatGPT": [[2026-12-13-chatgpt-label-for-codex-limits]].
 
 ## Flow
 
@@ -76,7 +84,7 @@ label; see [[2026-07-31-codex-weekly-window-labelled-5h]].
 
 Either metric may be absent (stays `null`) — the Codex card hides the row and the chart series for a
 metric with no data, keeping the 5-hour row as the placeholder when neither has any
-(`dashboard/dashboard.js`, `render()`). If neither window resolves, it throws *"The Codex usage format
+(`dashboard/dashboard.js`, `render()`). If neither window resolves, it throws *"The ChatGPT usage format
 is not recognized."*
 
 Samples stored before 2026-07-31 carry the old positional labels; `migrateCodexWindows`

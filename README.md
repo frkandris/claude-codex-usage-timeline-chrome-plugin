@@ -1,7 +1,7 @@
 # AI Usage Timeline
 
-Chrome Manifest V3 extension that samples how much of your Claude and Codex usage limits you have
-spent, and draws the history on a shared time-series chart with trend forecasts.
+Chrome Manifest V3 extension that samples how much of your Claude and ChatGPT (including Codex) usage
+limits you have spent, and draws the history on a shared time-series chart with trend forecasts.
 
 ## Install
 
@@ -17,7 +17,7 @@ off, so the dashboard shows just the provider you have. You can turn it back on 
 Settings page.
 
 The sampling interval is configurable on the **Settings** page (from the dashboard header): 5, 10, 15,
-30 or 60 minutes, 15 by default. The same page toggles Claude and Codex collection independently and
+30 or 60 minutes, 15 by default. The same page toggles Claude and ChatGPT collection independently and
 picks which metric the toolbar badge shows.
 
 ## Metrics
@@ -26,7 +26,8 @@ Which rows appear depends on what your plan exposes — a metric with no data is
 shown as zero.
 
 - **Claude** — 5-hour session window, weekly (all models), and the weekly Fable limit.
-- **Codex** — the windows ChatGPT reports, classified by their declared length: up to 24 hours counts
+- **ChatGPT** — the plan usage limits from ChatGPT's Settings → Usage, which Codex draws from. Windows are
+  classified by their declared length: up to 24 hours counts
   as the 5-hour row, anything longer as the weekly row. Some plans have no 5-hour window at all.
 
 ## How it works, and privacy

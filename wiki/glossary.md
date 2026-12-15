@@ -2,7 +2,7 @@
 type: Glossary
 title: Glossary
 description: Domain vocabulary for the AI Usage Timeline extension.
-timestamp: 2026-07-21
+timestamp: 2026-12-13
 ---
 
 # Glossary
@@ -20,6 +20,8 @@ Terms as they are used in this codebase. Code references are against the initial
 - **`resetsAt`.** Epoch-ms timestamp when a limit window resets, or `null`. Parsed by `resetTime()`
   (`lib/usage.js:15`) from `resets_at` / `reset_at` / `resetAt` (absolute) or `reset_after_seconds`
   (relative). Shown as "Resets <date>" or "No reset".
+- **Codex / ChatGPT (provider).** Same provider: `codex` in code and storage, "ChatGPT" in the UI since
+  2026-12-13. See [[2026-12-13-chatgpt-label-for-codex-limits]].
 - **Session / 5-hour window.** Claude's `five_hour` limit; for Codex, any window declaring
   `limit_window_seconds ≤ 24 h`. The short rolling quota. Metric key: `session`. Not every Codex plan
   has one — see [[2026-07-31-codex-weekly-window-labelled-5h]].
